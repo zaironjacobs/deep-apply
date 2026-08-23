@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-apply"
+version = "1.0.6"
+description = "Deep traverse through an object and apply a function on its values."
+readme = "README.md"
+keywords = [
+    "deep",
+    "traverse",
+    "apply",
+    "object",
+    "list",
+    "set",
+    "tuple",
+    "pydantic",
+    "dict"
+]
+license = "MIT"
+license-files = [
+    "LICENSE"
+]
+requires-python = ">=3.11"
+authors = [
+    { name = "Zairon Jacobs", email = "zaironjacobs@gmail.com" },
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Natural Language :: English"
+]
+dependencies = []
+
+[dependency-groups]
+test = [
+    "pytest>=9.0.3",
+    "pydantic>=2.4.0"
+]
+
+[project.urls]
+homepage = "https://github.com/zaironjacobs/deep-apply"
+download = "https://github.com/zaironjacobs/deep-apply/archive/v1.0.6.tar.gz"
+
+[tool.setuptools.packages.find]
+where = [""]
+namespaces = false
