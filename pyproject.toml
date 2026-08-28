@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deep-apply"
-version = "1.0.6"
+version = "1.0.7"
 description = "Deep traverse through an object and apply a function on its values."
 readme = "README.md"
 keywords = [
     "deep",
     "traverse",
     "apply",
+    "function",
     "object",
     "list",
     "set",
@@ -22,18 +23,22 @@ license = "MIT"
 license-files = [
     "LICENSE"
 ]
-requires-python = ">=3.11"
+requires-python = ">=3"
 authors = [
     { name = "Zairon Jacobs", email = "zaironjacobs@gmail.com" },
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS :: MacOS X",
     "Natural Language :: English"
 ]
 dependencies = []
@@ -46,7 +51,7 @@ test = [
 
 [project.urls]
 homepage = "https://github.com/zaironjacobs/deep-apply"
-download = "https://github.com/zaironjacobs/deep-apply/archive/v1.0.6.tar.gz"
+download = "https://github.com/zaironjacobs/deep-apply/archive/v1.0.7.tar.gz"
 
 [tool.setuptools.packages.find]
 where = [""]
