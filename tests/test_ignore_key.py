@@ -36,4 +36,7 @@ def test_ignore_key():
         func=my_func,
     )
 
-    assert data.id == "456def" and data.child.id == "123abc"
+    actual = (data.id, data.child.id)
+    expected = ("456def", "123abc")
+
+    assert actual == expected

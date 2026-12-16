@@ -17,10 +17,10 @@ def test_list():
         func=my_func,
     )
 
-    assert data[0] == "JOHN DOE"
+    actual = data[0]
+    expected = "JOHN DOE"
 
-
-##########
+    assert actual == expected
 
 
 def test_list_in_pydantic():
@@ -35,7 +35,10 @@ def test_list_in_pydantic():
         func=my_func,
     )
 
-    assert data.nicknames[0] == "JOHNNIE" and data.nicknames[1] == "JO"
+    actual = (data.nicknames[0], data.nicknames[1])
+    expected = ("JOHNNIE", "JO")
+
+    assert actual == expected
 
 
 def test_list_in_dict():
@@ -45,7 +48,10 @@ def test_list_in_dict():
         func=my_func,
     )
 
-    assert data["person"][0] == "JOHN DOE"
+    actual = data["person"][0]
+    expected = "JOHN DOE"
+
+    assert actual == expected
 
 
 def test_list_in_list():
@@ -55,7 +61,10 @@ def test_list_in_list():
         func=my_func,
     )
 
-    assert data[0][0] == "JOHN DOE"
+    actual = data[0][0]
+    expected = "JOHN DOE"
+
+    assert actual == expected
 
 
 def test_list_in_tuple():
@@ -65,4 +74,7 @@ def test_list_in_tuple():
         func=my_func,
     )
 
-    assert data[0][0] == "JOHN DOE"
+    actual = data[0][0]
+    expected = "JOHN DOE"
+
+    assert actual == expected

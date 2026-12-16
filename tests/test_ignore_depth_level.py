@@ -36,6 +36,7 @@ def test_ignore_depth_level():
         func=my_func,
     )
 
-    assert (data.first_name == "JOHN" and data.last_name == "DOE") and (
-        data.child.first_name == "Jane" and data.child.last_name == "Doe"
-    )
+    actual = (data.first_name, data.last_name, data.child.first_name, data.child.last_name)
+    expected = ("JOHN", "DOE", "Jane", "Doe")
+
+    assert actual == expected

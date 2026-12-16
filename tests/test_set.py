@@ -17,10 +17,10 @@ def test_set():
         func=my_func,
     )
 
-    assert data.pop() == "JOHN DOE"
+    actual = data.pop()
+    expected = "JOHN DOE"
 
-
-##########
+    assert actual == expected
 
 
 def test_set_in_pydantic():
@@ -35,7 +35,10 @@ def test_set_in_pydantic():
         func=my_func,
     )
 
-    assert data.nicknames.pop() == "JOHNNIE"
+    actual = data.nicknames.pop()
+    expected = "JOHNNIE"
+
+    assert actual == expected
 
 
 def test_set_in_dict():
@@ -45,7 +48,10 @@ def test_set_in_dict():
         func=my_func,
     )
 
-    assert data["person"].pop() == "JOHN DOE"
+    actual = data["person"].pop()
+    expected = "JOHN DOE"
+
+    assert actual == expected
 
 
 def test_set_in_list():
@@ -55,7 +61,10 @@ def test_set_in_list():
         func=my_func,
     )
 
-    assert data[0].pop() == "JOHN DOE"
+    actual = data[0].pop()
+    expected = "JOHN DOE"
+
+    assert actual == expected
 
 
 def test_set_in_tuple():
@@ -65,4 +74,7 @@ def test_set_in_tuple():
         func=my_func,
     )
 
-    assert data[0].pop() == "JOHN DOE"
+    actual = data[0].pop()
+    expected = "JOHN DOE"
+
+    assert actual == expected

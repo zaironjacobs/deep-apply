@@ -11,28 +11,40 @@ def test_only_allow_dict():
     data = {"first_name": "John", "last_name": "Doe"}
     data = apply(data=data, func=my_func, allowed_types=["dict"])
 
-    assert data["first_name"] == "JOHN" and data["last_name"] == "DOE"
+    actual = (data["first_name"], data["last_name"])
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected
 
 
 def test_only_allow_list():
     data = ["John Doe"]
     data = apply(data=data, func=my_func, allowed_types=["list"])
 
-    assert data[0] == "JOHN DOE"
+    actual = data[0]
+    expected = "JOHN DOE"
+
+    assert actual == expected
 
 
 def test_only_allow_set():
     data = {"John Doe"}
     data = apply(data=data, func=my_func, allowed_types=["set"])
 
-    assert data.pop() == "JOHN DOE"
+    actual = data.pop()
+    expected = "JOHN DOE"
+
+    assert actual == expected
 
 
 def test_only_allow_tuple():
     data = ("John Doe", "Jane Doe")
     data = apply(data=data, func=my_func, allowed_types=["tuple"])
 
-    assert data[0] == "JOHN DOE"
+    actual = data[0]
+    expected = "JOHN DOE"
+
+    assert actual == expected
 
 
 def test_only_allow_pydantic():
@@ -43,4 +55,7 @@ def test_only_allow_pydantic():
     data = Person(first_name="John", last_name="Doe")
     data = apply(data=data, func=my_func, allowed_types=["pydantic"])
 
-    assert data.first_name == "JOHN" and data.last_name == "DOE"
+    actual = (data.first_name, data.last_name)
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected

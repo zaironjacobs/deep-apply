@@ -17,10 +17,10 @@ def test_dict():
         func=my_func,
     )
 
-    assert data["first_name"] == "JOHN" and data["last_name"] == "DOE"
+    actual = (data["first_name"], data["last_name"])
+    expected = ("JOHN", "DOE")
 
-
-##########
+    assert actual == expected
 
 
 def test_dict_in_pydantic():
@@ -35,7 +35,10 @@ def test_dict_in_pydantic():
         func=my_func,
     )
 
-    assert data.nickname["nickname"] == "JOHNNIE"
+    actual = data.nickname["nickname"]
+    expected = "JOHNNIE"
+
+    assert actual == expected
 
 
 def test_dict_in_dict():
@@ -45,9 +48,10 @@ def test_dict_in_dict():
         func=my_func,
     )
 
-    assert (
-        data["person"]["first_name"] == "JOHN" and data["person"]["last_name"] == "DOE"
-    )
+    actual = (data["person"]["first_name"], data["person"]["last_name"])
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected
 
 
 def test_dict_in_list():
@@ -57,7 +61,10 @@ def test_dict_in_list():
         func=my_func,
     )
 
-    assert data[0]["first_name"] == "JOHN" and data[0]["last_name"] == "DOE"
+    actual = (data[0]["first_name"], data[0]["last_name"])
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected
 
 
 def test_dict_in_tuple():
@@ -67,4 +74,7 @@ def test_dict_in_tuple():
         func=my_func,
     )
 
-    assert data[0]["first_name"] == "JOHN" and data[0]["last_name"] == "DOE"
+    actual = (data[0]["first_name"], data[0]["last_name"])
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected

@@ -36,4 +36,7 @@ def test_ignore_depth_key():
         func=my_func,
     )
 
-    assert data.first_name == "John" and data.child.first_name == "Jane"
+    actual = (data.first_name, data.child.first_name)
+    expected = ("John", "Jane")
+
+    assert actual == expected

@@ -30,10 +30,10 @@ def test_pydantic():
         func=my_func,
     )
 
-    assert data.first_name == "JOHN" and data.last_name == "DOE"
+    actual = (data.first_name, data.last_name)
+    expected = ("JOHN", "DOE")
 
-
-##########
+    assert actual == expected
 
 
 def test_pydantic_in_pydantic():
@@ -43,7 +43,10 @@ def test_pydantic_in_pydantic():
         func=my_func,
     )
 
-    assert data.child.first_name == "JANE" and data.child.last_name == "DOE"
+    actual = (data.child.first_name, data.child.last_name)
+    expected = ("JANE", "DOE")
+
+    assert actual == expected
 
 
 def test_pydantic_in_dict():
@@ -53,7 +56,10 @@ def test_pydantic_in_dict():
         func=my_func,
     )
 
-    assert data["person"].first_name == "JOHN" and data["person"].last_name == "DOE"
+    actual = (data["person"].first_name, data["person"].last_name)
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected
 
 
 def test_pydantic_in_list():
@@ -63,7 +69,10 @@ def test_pydantic_in_list():
         func=my_func,
     )
 
-    assert data[0].first_name == "JOHN" and data[0].last_name == "DOE"
+    actual = (data[0].first_name, data[0].last_name)
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected
 
 
 def test_pydantic_in_tuple():
@@ -73,4 +82,7 @@ def test_pydantic_in_tuple():
         func=my_func,
     )
 
-    assert data[0].first_name == "JOHN" and data[0].last_name == "DOE"
+    actual = (data[0].first_name, data[0].last_name)
+    expected = ("JOHN", "DOE")
+
+    assert actual == expected

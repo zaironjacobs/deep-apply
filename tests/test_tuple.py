@@ -17,10 +17,10 @@ def test_tuple():
         func=my_func,
     )
 
-    assert data[0] == "JOHN DOE" and data[1] == "JANE DOE"
+    actual = (data[0], data[1])
+    expected = ("JOHN DOE", "JANE DOE")
 
-
-##########
+    assert actual == expected
 
 
 def test_tuple_in_pydantic():
@@ -35,7 +35,10 @@ def test_tuple_in_pydantic():
         func=my_func,
     )
 
-    assert data.nicknames[0] == "JOHNNIE" and data.nicknames[1] == "JO"
+    actual = (data.nicknames[0], data.nicknames[1])
+    expected = ("JOHNNIE", "JO")
+
+    assert actual == expected
 
 
 def test_tuple_in_dict():
@@ -45,7 +48,10 @@ def test_tuple_in_dict():
         func=my_func,
     )
 
-    assert data["person"][0] == "JOHN DOE" and data["person"][1] == "JANE DOE"
+    actual = (data["person"][0], data["person"][1])
+    expected = ("JOHN DOE", "JANE DOE")
+
+    assert actual == expected
 
 
 def test_tuple_in_list():
@@ -55,7 +61,10 @@ def test_tuple_in_list():
         func=my_func,
     )
 
-    assert data[0][0] == "JOHN DOE" and data[0][1] == "JANE DOE"
+    actual = (data[0][0], data[0][1])
+    expected = ("JOHN DOE", "JANE DOE")
+
+    assert actual == expected
 
 
 def test_tuple_in_tuple():
@@ -65,4 +74,7 @@ def test_tuple_in_tuple():
         func=my_func,
     )
 
-    assert data[0][0] == "JOHN DOE" and data[0][1] == "JANE DOE"
+    actual = (data[0][0], data[0][1])
+    expected = ("JOHN DOE", "JANE DOE")
+
+    assert actual == expected
