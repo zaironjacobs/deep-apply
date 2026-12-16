@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deep-apply"
-version = "1.0.7"
+version = "1.0.8"
 description = "Deep traverse through an object and apply a function on its values."
 readme = "README.md"
 keywords = [
@@ -52,7 +52,7 @@ test = [
 
 [project.urls]
 homepage = "https://github.com/zaironjacobs/deep-apply"
-download = "https://github.com/zaironjacobs/deep-apply/archive/v1.0.7.tar.gz"
+download = "https://github.com/zaironjacobs/deep-apply/archive/v1.0.8.tar.gz"
 
 [tool.setuptools.packages.find]
 where = [""]
