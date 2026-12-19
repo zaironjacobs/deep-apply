@@ -16,40 +16,31 @@ Supports the following object types:
 * Tuples
 * Pydantic models
 
-### Install
+## 1. Install
 
 ```bash
 pip install deep-apply
 ```
 
-### Usage
-
-#### Apply upper() on values
+## 2. How to use
 
 ```python
 import deep_apply
 
 
-# 1. Create your callback function.
+# 1. Define callback function
 def to_upper(value, **kwargs):
     """
     To uppercase.
     """
 
-    # Other arguments passed to the callback function:
-    # key: str = kwargs["key"]
-    # depth_level: int = kwargs["depth_level"]
-    # depth_key: str = kwargs["depth_key"]
+    if not isinstance(value, str):
+        return value
 
-    # Apply upper() and return the value
-    if isinstance(value, str):
-        return value.upper()
-    
-    # Always return the unedited value
-    return value
+    return value.upper()
 
 
-# 2. Your data.
+# 2. Data
 data = [
     {
         "id": "pZnZMffPCpJx",
@@ -61,18 +52,19 @@ data = [
     }
 ]
 
-# 3. Run apply().
+# 3. Apply
 data = deep_apply.apply(data=data, func=to_upper)
+print(data)
 ```
 
-```console
+```text
 [
     {
-        'id': 'PZNZMFFPCPJX',
-        'name': 'JOHN DOE',
-        'hobbies': {
-            'sport': ['FOOTBALL', 'TENNIS'],
-            'music': ['SINGING', 'GUITAR', 'PIANO']
+        "id": "PZNZMFFPCPJX",
+        "name": "JOHN DOE",
+        "hobbies": {
+            "sport": ["FOOTBALL", "TENNIS"],
+            "music": ["SINGING", "GUITAR", "PIANO"]
         }
     }
 ]
