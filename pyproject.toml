@@ -46,8 +46,8 @@ dependencies = []
 
 [dependency-groups]
 test = [
-    "pytest>=9.0.3",
-    "pydantic>=2.4.0"
+    "pytest>=9.2.0",
+    "pydantic>=2.14.4"
 ]
 
 [project.urls]
