@@ -8,7 +8,7 @@
 
 Deep traverse through an object and apply a function on its values.
 
-Supports the following object types:
+Supports the following objects to traverse through:
 
 * Dictionaries
 * Lists

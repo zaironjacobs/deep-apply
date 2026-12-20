@@ -88,12 +88,20 @@ def apply(
     """
     Deep traverse through an object and apply a function on its values.
 
-    Supports the following objects:
-     * Dictionaries
-     * Lists
-     * Sets
-     * Tuples
-     * Pydantic models
+    Supports the following objects to traverse through:
+
+    * Dictionaries
+    * Lists
+    * Sets
+    * Tuples
+    * Pydantic models
+
+    The callback function receives the following arguments:
+
+    * value
+    * key: str
+    * depth_level: int
+    * depth_key: str
 
     :param data: The data.
     :param func: Function to apply on values.
